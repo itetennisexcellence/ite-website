@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "name": "Federer", "legend": "Roger Federer", "main": "#0D6468", "light": "#3E9A9C", "captain": "", "photo": "" },
+    { "name": "Nadal", "legend": "Rafael Nadal", "main": "#A3472A", "light": "#D07A55", "captain": "Samar", "photo": "/img/cap-nadal.webp" },
+    { "name": "Djokovic", "legend": "Novak Djokovic", "main": "#1B4B8E", "light": "#4C7BC0", "captain": "Nadeem", "photo": "/img/cap-djokovic.webp" },
+    { "name": "Agassi", "legend": "Andre Agassi", "main": "#7A1F5C", "light": "#B04E8F", "captain": "Jayanarayan", "photo": "/img/cap-agassi.webp" },
+    { "name": "Sampras", "legend": "Pete Sampras", "main": "#17191C", "light": "#4A4E55", "captain": "", "photo": "" },
+    { "name": "Alcaraz", "legend": "Carlos Alcaraz", "main": "#3E2468", "light": "#7254A3", "captain": "", "photo": "" },
+    { "name": "Sinner", "legend": "Jannik Sinner", "main": "#7D1A2C", "light": "#B8475A", "captain": "", "photo": "" },
+    { "name": "Zverev", "legend": "Alexander Zverev", "main": "#9C6A12", "light": "#CF9B3E", "captain": "", "photo": "", "ivory": true }
+  ]
+}

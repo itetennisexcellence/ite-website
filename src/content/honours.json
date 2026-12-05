@@ -1,0 +1,10 @@
+{
+  "title": "Season 1 Honours",
+  "subtitle": "ITE Tennis Excellence Championship",
+  "items": [
+    { "category": "Open Singles", "winner": "Kaushal", "winnerPhoto": "/img/w-open-singles.webp", "runnerUp": "Amruth", "runnerUpPhoto": "/img/r-open-singles.webp", "score": "7–5" },
+    { "category": "Open Doubles", "winner": "Pruthvi & Naren", "winnerPhoto": "/img/w-open-doubles.webp", "runnerUp": "Jayanarayan & Vijay", "runnerUpPhoto": "/img/r-open-doubles.webp", "score": "7–5" },
+    { "category": "40+ Singles", "winner": "Raghuveer", "winnerPhoto": "/img/w-40-singles.webp", "runnerUp": "Dileep", "runnerUpPhoto": "/img/r-40-singles.webp", "score": "7–3" },
+    { "category": "40+ Doubles", "winner": "Pradeep & Mahesh", "winnerPhoto": "/img/w-40-doubles.webp", "runnerUp": "Karthik & Dileep", "runnerUpPhoto": "/img/r-40-doubles.webp", "score": "7–6" }
+  ]
+}

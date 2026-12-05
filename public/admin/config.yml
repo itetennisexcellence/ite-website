@@ -1,0 +1,160 @@
+backend:
+  name: github
+  repo: Nuamanjaleel/ite-tennis-excellence
+  branch: main
+  base_url: https://ite-tennis-excellence.vercel.app
+  auth_endpoint: api/auth
+
+media_folder: public
+public_folder: "/"
+
+collections:
+  - name: event
+    label: "Season & Event"
+    files:
+      - name: event
+        label: "Event Details"
+        file: src/content/event.json
+        format: json
+        fields:
+          - { label: "Event name", name: name, widget: string }
+          - { label: "Edition (e.g. Season 2)", name: edition, widget: string }
+          - { label: "Tagline", name: tagline, widget: string }
+          - { label: "First day (drives the countdown and dates)", name: start, widget: datetime }
+          - { label: "Last day", name: end, widget: datetime, required: false }
+          - { label: "Venue", name: venue, widget: string }
+          - { label: "Venue Google Maps link", name: venueMap, widget: string }
+          - { label: "Rule Book PDF", name: ruleBook, widget: file }
+          - { label: "Rule Book label", name: ruleBookLabel, widget: string }
+          - { label: "Registration is open", name: registrationOpen, widget: boolean, default: false }
+          - { label: "Registration form link (https://...)", name: registrationUrl, widget: string, required: false }
+
+  - name: stats
+    label: "Stats (count-up numbers)"
+    files:
+      - name: stats
+        label: "Stats"
+        file: src/content/stats.json
+        format: json
+        fields:
+          - name: items
+            label: Stats
+            widget: list
+            max: 4
+            fields:
+              - { label: "Number", name: value, widget: number }
+              - { label: "Suffix (e.g. +)", name: suffix, widget: string, required: false }
+              - { label: "Label", name: label, widget: string }
+              - { label: "Small note", name: note, widget: string, required: false }
+
+  - name: teams
+    label: "Teams & Captains"
+    files:
+      - name: teams
+        label: "Teams"
+        file: src/content/teams.json
+        format: json
+        fields:
+          - name: items
+            label: Teams
+            widget: list
+            summary: "Team {{fields.name}} · {{fields.captain}}"
+            fields:
+              - { label: "Team name", name: name, widget: string }
+              - { label: "Legend", name: legend, widget: string }
+              - { label: "Main colour", name: main, widget: string }
+              - { label: "Light colour", name: light, widget: string }
+              - { label: "Captain (leave empty until revealed)", name: captain, widget: string, required: false }
+              - { label: "Captain cut-out photo (transparent PNG/WebP)", name: photo, widget: image, required: false }
+              - { label: "Use ivory lettering", name: ivory, widget: boolean, required: false, default: false }
+
+  - name: honours
+    label: "Honours (past winners)"
+    files:
+      - name: honours
+        label: "Honours"
+        file: src/content/honours.json
+        format: json
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Event name", name: subtitle, widget: string }
+          - name: items
+            label: Categories
+            widget: list
+            summary: "{{fields.category}}: {{fields.winner}}"
+            fields:
+              - { label: "Category", name: category, widget: string }
+              - { label: "Winner(s)", name: winner, widget: string }
+              - { label: "Winner photo", name: winnerPhoto, widget: image }
+              - { label: "Runner(s)-up", name: runnerUp, widget: string }
+              - { label: "Runner-up photo", name: runnerUpPhoto, widget: image, required: false }
+              - { label: "Final score (e.g. 7–5)", name: score, widget: string, required: false }
+
+  - name: gallery
+    label: "Gallery"
+    files:
+      - name: gallery
+        label: "Gallery"
+        file: src/content/gallery.json
+        format: json
+        fields:
+          - name: items
+            label: Photos
+            widget: list
+            fields:
+              - { label: "Photo", name: image, widget: image }
+              - { label: "Smaller version (optional)", name: thumb, widget: image, required: false }
+              - { label: "Description", name: alt, widget: string }
+
+  - name: sponsors
+    label: "Partners"
+    files:
+      - name: sponsors
+        label: "Partners"
+        file: src/content/sponsors.json
+        format: json
+        fields:
+          - name: items
+            label: Partners
+            widget: list
+            fields:
+              - { label: Role, name: role, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Logo, name: image, widget: image, required: false }
+              - { label: "Website (optional)", name: url, widget: string, required: false }
+
+  - name: contact
+    label: "Contact & Social"
+    files:
+      - name: contact
+        label: "Contact Details"
+        file: src/content/contact.json
+        format: json
+        fields:
+          - { label: "Email", name: email, widget: string }
+          - { label: "WhatsApp group link", name: whatsappGroup, widget: string }
+          - { label: "Instagram link", name: instagram, widget: string }
+          - { label: "Instagram handle", name: instagramHandle, widget: string }
+          - { label: "YouTube link", name: youtube, widget: string }
+          - { label: "YouTube handle", name: youtubeHandle, widget: string }
+          - name: people
+            label: "Contact people"
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: "Phone (10 digits)", name: phone, widget: string }
+
+  - name: players
+    label: "Player List"
+    files:
+      - name: players
+        label: "Season Players"
+        file: src/content/players.json
+        format: json
+        fields:
+          - { label: "Section title", name: title, widget: string }
+          - { label: "Total spots (e.g. 80)", name: capacity, widget: number }
+          - { label: "Published Google Sheet CSV link (names only)", name: sheetCsvUrl, widget: string, required: false }
+          - { label: "Show player names (off = show only the count)", name: showNames, widget: boolean, default: true }

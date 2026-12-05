@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "value": 100, "suffix": "+", "label": "Competitors", "note": "at the ITE Championship" },
+    { "value": 4, "suffix": "", "label": "Categories", "note": "Open & 40+ · Singles & Doubles" },
+    { "value": 8, "suffix": "", "label": "Teams", "note": "in ITE Slam Season 2" },
+    { "value": 2017, "suffix": "", "label": "Established", "note": "Built by players" }
+  ]
+}

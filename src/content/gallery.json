@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "image": "/img/g-night-group.webp", "thumb": "/img/g-night-group-sm.webp", "alt": "ITE players and champions under the lights at the Championship" },
+    { "image": "/img/g-kaushal.webp", "thumb": "/img/g-kaushal-sm.webp", "alt": "A forehand on the blue court" },
+    { "image": "/img/g-net-volley.webp", "thumb": "/img/g-net-volley-sm.webp", "alt": "Both players stretch for an overhead at the net" },
+    { "image": "/img/g-lunge.webp", "thumb": "/img/g-lunge-sm.webp", "alt": "A full-stretch forehand" },
+    { "image": "/img/g-three.webp", "thumb": "/img/g-three-sm.webp", "alt": "Players pose at the net before a match" },
+    { "image": "/img/g-smiles.webp", "thumb": "/img/g-smiles-sm.webp", "alt": "Two players share a laugh at the net" },
+    { "image": "/img/g-day-group.webp", "thumb": "/img/g-day-group-sm.webp", "alt": "The Championship field on day one" }
+  ]
+}

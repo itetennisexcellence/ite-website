@@ -1,0 +1,13 @@
+{
+  "name": "ITE Slam",
+  "edition": "Season 2",
+  "tagline": "Play · Compete · Conquer",
+  "start": "2027-01-09T00:00:00+05:30",
+  "end": "2027-01-10T00:00:00+05:30",
+  "venue": "ProDynamiQ, Khanapur",
+  "venueMap": "https://www.google.com/maps/search/?api=1&query=ProDynamiQ+Sports+Khanapur+Hyderabad",
+  "ruleBook": "/ITE-Tennis-Excellence-Rule-Book.pdf",
+  "ruleBookLabel": "Championship Rule Book",
+  "registrationOpen": true,
+  "registrationUrl": "https://forms.gle/8pQyPc5mzhr3zUrDA"
+}

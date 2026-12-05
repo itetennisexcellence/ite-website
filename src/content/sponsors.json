@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "role": "Official Sponsor", "name": "Dunlop", "image": "/img/sp-dunlop.webp", "url": "" },
+    { "role": "Associate Sponsor", "name": "Economy Surgicals", "image": "/img/sp-economy-surgicals.webp", "url": "" },
+    { "role": "Hydration", "name": "Gatorade", "image": "/img/sp-gatorade.webp", "url": "" },
+    { "role": "Equipment", "name": "Wilson", "image": "/img/sp-wilson.webp", "url": "" }
+  ]
+}
