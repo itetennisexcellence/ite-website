@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: iitetennisexcellence/ite-website
+  repo: itetennisexcellence/ite-website
   branch: main
   base_url: https://ite-website-mu.vercel.app
   auth_endpoint: api/auth
