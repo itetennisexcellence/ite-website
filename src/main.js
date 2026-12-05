@@ -98,8 +98,8 @@ function showPool(names) {
   $('#poolSub').textContent = full
     ? 'The pool is full. Join the WhatsApp community to hear about the waitlist and the next season.'
     : n && cap - n <= 10 ? `Only ${cap - n} spot${cap - n === 1 ? '' : 's'} left. Register now to make the draft.`
-    : n ? `${cap - n} spots left. Every confirmed player is drafted into one of the eight teams.`
-      : 'Registrations are open. Be one of the first names in the draft pool.';
+      : n ? `${cap - n} spots left. Every confirmed player is drafted into one of the eight teams.`
+        : 'Registrations are open. Be one of the first names in the draft pool.';
   if (players.showNames) $('#poolList').innerHTML = names.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('');
   if (full) { const c = $('#poolCta'); c.textContent = 'Join the WhatsApp community'; c.href = contact.whatsappGroup; }
   if (!regOpen && !full) { $('#poolCta').href = '#join'; $('#poolCta').removeAttribute('target'); }
@@ -109,7 +109,7 @@ if (/^https:\/\//.test(players.sheetCsvUrl || '')) {
   fetch(players.sheetCsvUrl, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').then((t) => {
     const names = parseCsv(t).map((r) => (r[0] || '').trim()).filter((x) => x && !/^(name|player|players|full name)$/i.test(x));
     showPool([...new Set(names)]);
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 /* ---------------- stats ---------------- */
@@ -261,9 +261,20 @@ $$('.reveal').forEach((el) => io.observe(el));
 
 /* ---------------- nav ---------------- */
 const nav = $('#nav'); const toggle = $('#navToggle'); const links = $('#navLinks');
-const setMenu = (open) => { toggle.setAttribute('aria-expanded', open); links.classList.toggle('is-open', open); document.body.style.overflow = open ? 'hidden' : ''; };
-toggle.onclick = () => setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+let menuY = 0;
+const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+const setMenu = (open) => {
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  links.classList.toggle('is-open', open);
+  nav.classList.toggle('menu-open', open);
+  menuY = scrollY;
+};
+toggle.onclick = () => setMenu(!isOpen());
 links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('click', (e) => { if (isOpen() && !nav.contains(e.target)) setMenu(false); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setMenu(false); });
+window.addEventListener('scroll', () => { if (isOpen() && Math.abs(scrollY - menuY) > 60) setMenu(false); }, { passive: true });
 const secIo = new IntersectionObserver((ens) => ens.forEach((en) => {
   if (!en.isIntersecting) return;
   $$('a', links).forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${en.target.id}`));
