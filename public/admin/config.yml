@@ -2,7 +2,7 @@ backend:
   name: github
   repo: itetennisexcellence/ite-tennis-excellence
   branch: main
-  base_url: https://ite-website.vercel.app
+  base_url: https://ite-website-mu.vercel.app
   auth_endpoint: api/auth
 
 media_folder: public
