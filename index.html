@@ -1,290 +1,318 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>ITE Slam Season 2 · International Tennis Excellence, Hyderabad</title>
-    <meta name="description" content="ITE Slam Season 2: eight teams, one Slam. January 9–10, 2027 at ProDynamiQ, Khanapur, Hyderabad. International Tennis Excellence, est. 2017. Built by players, for a stronger tomorrow." />
-    <meta name="theme-color" content="#0A2E24" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ITE · International Tennis Excellence" />
-    <meta property="og:title" content="ITE Slam Season 2 · January 9–10, 2027" />
-    <meta property="og:description" content="Eight teams. One Slam. ProDynamiQ, Khanapur, Hyderabad." />
-    <meta property="og:image" content="https://ite-tennis-excellence.vercel.app/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/fonts/Cinzel.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="/fonts/Outfit.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="/img/hero-player.webp" as="image" />
-    <link rel="stylesheet" href="/src/style.css" />
-  </head>
-  <body>
-    <a class="skip" href="#season">Skip to content</a>
 
-    <header class="nav" id="nav">
-      <a class="nav__brand" href="#top" aria-label="ITE home">
-        <img src="/img/ite-logo-horizontal.webp" alt="ITE · International Tennis Excellence" width="180" height="52" />
-      </a>
-      <nav class="nav__links" id="navLinks" aria-label="Main">
-        <a href="#season">Season 2</a>
-        <a href="#teams">Teams</a>
-        <a href="#players">Players</a>
-        <a href="#honours">Honours</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#partners">Partners</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn--gold nav__cta" href="#join">Join Season 2</a>
-      </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ITE Slam Season 2 · International Tennis Excellence, Hyderabad</title>
+  <meta name="description"
+    content="ITE Slam Season 2: eight teams, one Slam. January 9–10, 2027 at ProDynamiQ, Khanapur, Hyderabad. International Tennis Excellence, est. 2017. Built by players, for a stronger tomorrow." />
+  <meta name="theme-color" content="#0A2E24" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ITE · International Tennis Excellence" />
+  <meta property="og:title" content="ITE Slam Season 2 · January 9–10, 2027" />
+  <meta property="og:description" content="Eight teams. One Slam. ProDynamiQ, Khanapur, Hyderabad." />
+  <meta property="og:image" content="https://ite-tennis-excellence.vercel.app/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/Cinzel.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="/fonts/Outfit.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="/img/hero-player.webp" as="image" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
 
-    <main id="home">
-      <!-- HERO -->
-      <section class="hero" id="top">
-        <div class="hero__court" aria-hidden="true">
-          <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
-            <g fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M260 700 L470 300 L730 300 L940 700 Z" />
-              <path d="M330 700 L497 300 M870 700 L703 300" />
-              <path d="M413 410 L787 410" />
-              <path d="M600 410 L600 300" />
-              <path d="M342 520 L858 520" />
-              <path d="M600 520 L600 700" />
-            </g>
-          </svg>
-        </div>
-        <div class="hero__word" aria-hidden="true">SLAM</div>
-        <div class="hero__inner">
-          <div class="hero__copy">
-            <p class="eyebrow reveal">International Tennis Excellence · Est. 2017</p>
-            <h1 class="hero__title">
-              <span class="hero__ite reveal">ITE Slam</span>
-              <span class="hero__season reveal">Season <em>2</em></span>
-            </h1>
-            <p class="hero__tag reveal">Play · Compete · Conquer</p>
-            <div class="hero__meta reveal">
-              <span class="pill"><span class="dot"></span><span data-bind="dates">January 9–10, 2027</span></span>
-              <a class="hero__venue" data-bind-href="venueMap" target="_blank" rel="noopener"><span data-bind="venue">ProDynamiQ, Khanapur</span> ↗</a>
-            </div>
-            <div class="countdown reveal" id="countdown" aria-label="Countdown to ITE Slam Season 2">
-              <div><b data-cd="d">00</b><span>Days</span></div>
-              <div><b data-cd="h">00</b><span>Hours</span></div>
-              <div><b data-cd="m">00</b><span>Min</span></div>
-              <div><b data-cd="s">00</b><span>Sec</span></div>
-            </div>
-            <div class="hero__ctas reveal">
-              <a class="btn btn--gold" href="#join">Be part of Season 2</a>
-              <a class="btn btn--ghost" href="#teams">Meet the teams</a>
-            </div>
-          </div>
-          <figure class="hero__player" id="heroPlayer">
-            <div class="hero__glow" aria-hidden="true"></div>
-            <img id="heroImg" src="/img/hero-player.webp" width="580" height="1020" alt="An ITE player strikes a two-handed backhand" />
-          </figure>
-        </div>
-        <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scroll to play</span><i></i></div>
-      </section>
+<body>
+  <a class="skip" href="#season">Skip to content</a>
 
-      <!-- STATS -->
-      <section class="stats" aria-label="ITE in numbers">
-        <div class="wrap stats__grid" id="stats"></div>
-        <span class="ball-stop" data-ball="0.9"></span>
-      </section>
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="ITE home">
+      <img src="/img/ite-logo-horizontal.webp" alt="ITE · International Tennis Excellence" width="180" height="52" />
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#season">Season 2</a>
+      <a href="#teams">Teams</a>
+      <a href="#players">Players</a>
+      <a href="#honours">Honours</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#partners">Partners</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn--gold nav__cta" href="#join">Join Season 2</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"
+      aria-controls="navLinks"><span></span><span></span></button>
+  </header>
 
-      <!-- SEASON 2 -->
-      <section class="season light" id="season">
-        <div class="wrap season__grid">
-          <div class="season__intro">
-            <p class="eyebrow eyebrow--dark reveal">The Slam returns</p>
-            <h2 class="h2 reveal">Eight teams.<br />Eight legends.<br /><em>One Slam.</em></h2>
-            <p class="lead reveal">Season 2 of the ITE Slam brings Hyderabad's finest amateur players together over two days of team tennis. Every team carries the name of a legend of the game, and every point counts toward the title.</p>
-            <span class="ball-stop" data-ball="0.1"></span>
-          </div>
-          <div class="season__cards">
-            <article class="info reveal">
-              <span class="info__k">When</span>
-              <span class="info__v" data-bind="datesLong">Sat 9 – Sun 10 January 2027</span>
-              <a class="info__a" href="#countdown">See the countdown</a>
-            </article>
-            <article class="info reveal">
-              <span class="info__k">Where</span>
-              <span class="info__v" data-bind="venue">ProDynamiQ, Khanapur</span>
-              <a class="info__a" data-bind-href="venueMap" target="_blank" rel="noopener">Open in Maps ↗</a>
-            </article>
-            <article class="info reveal">
-              <span class="info__k">Format</span>
-              <span class="info__v">8 teams · team league</span>
-              <a class="info__a" href="#teams">Meet the teams</a>
-            </article>
-            <article class="info reveal">
-              <span class="info__k">Rule book</span>
-              <span class="info__v" data-bind="ruleBookLabel">Championship Rule Book</span>
-              <a class="info__a" data-bind-href="ruleBook" target="_blank" rel="noopener">Download PDF ↓</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- TEAMS -->
-      <section class="teams" id="teams">
-        <div class="wrap">
-          <div class="head">
-            <p class="eyebrow reveal">Season 2 · The eight</p>
-            <h2 class="h2 reveal">The <em>Teams</em></h2>
-            <p class="lead reveal">Captains are being revealed one by one. Follow <a data-bind-href="instagram" data-bind="instagramHandle" target="_blank" rel="noopener">@ite_tennis_excellence</a> for every announcement.</p>
-          </div>
-          <div class="teams__grid" id="teamsGrid"></div>
-          <div class="pool reveal" id="players">
-            <div class="pool__head">
-              <div>
-                <p class="eyebrow">The draft pool</p>
-                <h3 class="pool__title" data-bind="playersTitle">Season 2 Players</h3>
-                <p class="pool__sub" id="poolSub">Every confirmed player is drafted into one of the eight teams.</p>
-              </div>
-              <div class="pool__count"><b id="poolN">0</b><span>of <i id="poolCap">80</i> spots filled</span></div>
-            </div>
-            <div class="pool__bar"><span id="poolBar"></span></div>
-            <ul class="pool__list" id="poolList"></ul>
-            <a class="btn btn--gold" id="poolCta" href="#join">Register for Season 2</a>
-          </div>
-          <span class="ball-stop" data-ball="0.92" data-ball-y="0.15"></span>
-        </div>
-      </section>
-
-      <!-- HONOURS -->
-      <section class="honours light" id="honours">
-        <div class="wrap">
-          <div class="head head--split">
-            <div>
-              <p class="eyebrow eyebrow--dark reveal" data-bind="honoursSubtitle">ITE Tennis Excellence Championship</p>
-              <h2 class="h2 reveal">Season 1 <em>Honours</em></h2>
-            </div>
-            <p class="lead reveal">Four categories, one hundred plus competitors, and eight names on the honours board. Here's who lifted the silverware.</p>
-          </div>
-          <div class="honours__grid" id="honoursGrid"></div>
-          <span class="ball-stop" data-ball="0.08" data-ball-y="0.3"></span>
-        </div>
-      </section>
-
-      <!-- GALLERY -->
-      <section class="gallery" id="gallery">
-        <div class="wrap">
-          <div class="head">
-            <p class="eyebrow reveal">From the courts</p>
-            <h2 class="h2 reveal">Moments from <em>Season 1</em></h2>
-          </div>
-        </div>
-        <div class="gallery__rail" id="galleryRail" tabindex="0" aria-label="Photo gallery, scroll sideways"></div>
-        <div class="wrap gallery__foot">
-          <div class="gallery__nav">
-            <button class="round" id="galPrev" aria-label="Previous photos">←</button>
-            <button class="round" id="galNext" aria-label="Next photos">→</button>
-          </div>
-          <a class="link-gold" data-bind-href="instagram" target="_blank" rel="noopener">More on Instagram ↗</a>
-        </div>
-        <span class="ball-stop" data-ball="0.9" data-ball-y="0.5"></span>
-      </section>
-
-      <!-- PARTNERS -->
-      <section class="partners light" id="partners">
-        <div class="wrap">
-          <div class="head head--center">
-            <p class="eyebrow eyebrow--dark reveal">Our partners</p>
-            <h2 class="h2 reveal">In good <em>company</em></h2>
-          </div>
-          <div class="partners__grid" id="partnersGrid"></div>
-          <div class="partner-cta reveal">
-            <div>
-              <h3>Partner with ITE</h3>
-              <p>Put your brand in front of Hyderabad's most dedicated tennis community, on court, on stream and on social.</p>
-            </div>
-            <a class="btn btn--dark" id="partnerMail" href="#">Become a partner</a>
-          </div>
-          <span class="ball-stop" data-ball="0.12" data-ball-y="0.6"></span>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="about" id="about">
-        <div class="wrap about__grid">
-          <div class="about__crest reveal">
-            <img src="/img/ite-crest.webp" alt="The ITE crest" width="900" height="900" loading="lazy" />
-          </div>
-          <div>
-            <p class="eyebrow reveal">About ITE</p>
-            <h2 class="h2 reveal">Built by players.<br /><em>For a stronger tomorrow.</em></h2>
-            <p class="lead reveal">International Tennis Excellence was founded in 2017 by Visakh, together with co-founders Pruthvi and Srinivas Tippani: players who simply love the game. Since then we've grown into one of Hyderabad's most active tennis communities, with tournaments, team leagues, Grand Slam match gatherings and contests that bring players of every age together.</p>
-            <ul class="pillars reveal">
-              <li><b>Play</b><span>Competitive formats for every level, from Open to 40+.</span></li>
-              <li><b>Compete</b><span>Organised draws, fair rules and real silverware.</span></li>
-              <li><b>Conquer</b><span>A community that pushes you to raise your game.</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- JOIN -->
-      <section class="join" id="join">
-        <div class="wrap join__box">
-          <p class="eyebrow reveal">Season 2 · January 2027</p>
-          <h2 class="h2 h2--xl reveal">Your court is <em>waiting.</em></h2>
-          <p class="lead reveal" id="joinLead">Registrations open soon. Join the ITE WhatsApp community to be first in line for Season 2 updates, draws and match-day news.</p>
-          <div class="join__target" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="ball-stop ball-stop--end" data-ball="0.5" data-ball-y="0.5" id="ballEnd"></span>
-          <div class="join__ctas reveal">
-            <a class="btn btn--gold btn--lg" id="registerBtn" data-bind-href="whatsappGroup" target="_blank" rel="noopener">Join the WhatsApp community</a>
-            <a class="btn btn--ghost btn--lg" data-bind-href="ruleBook" target="_blank" rel="noopener">Download rule book</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section class="contact" id="contact">
-        <div class="wrap contact__grid">
-          <div>
-            <p class="eyebrow reveal">Get in touch</p>
-            <h2 class="h2 reveal">Talk to <em>us</em></h2>
-            <p class="lead reveal">Questions about Season 2, teams or partnerships? Call, write or message, and we'll get back to you.</p>
-          </div>
-          <div class="contact__list" id="contactList"></div>
-        </div>
-      </section>
-    </main>
-
-    <section class="legal" id="legal" hidden></section>
-
-    <footer class="footer">
-      <div class="wrap footer__grid">
-        <div class="footer__brand">
-          <img src="/img/ite-logo-horizontal.webp" alt="ITE · International Tennis Excellence" width="220" height="64" loading="lazy" />
-          <p>Built by players · For a stronger tomorrow</p>
-        </div>
-        <div class="footer__social" id="footerSocial"></div>
-        <nav class="footer__legal" aria-label="Legal">
-          <a href="#/privacy">Privacy</a>
-          <a href="#/terms">Terms</a>
-          <a href="#/cookies">Cookies</a>
-        </nav>
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__court" aria-hidden="true">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
+          <g fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M260 700 L470 300 L730 300 L940 700 Z" />
+            <path d="M330 700 L497 300 M870 700 L703 300" />
+            <path d="M413 410 L787 410" />
+            <path d="M600 410 L600 300" />
+            <path d="M342 520 L858 520" />
+            <path d="M600 520 L600 700" />
+          </g>
+        </svg>
       </div>
-      <p class="footer__copy wrap">© <span id="year">2026</span> ITE · International Tennis Excellence, Hyderabad</p>
-    </footer>
+      <div class="hero__word" aria-hidden="true">SLAM</div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">International Tennis Excellence · Est. 2017</p>
+          <h1 class="hero__title">
+            <span class="hero__ite reveal">ITE Slam</span>
+            <span class="hero__season reveal">Season <em>2</em></span>
+          </h1>
+          <p class="hero__tag reveal">Play · Compete · Conquer</p>
+          <div class="hero__meta reveal">
+            <span class="pill"><span class="dot"></span><span data-bind="dates">January 9–10, 2027</span></span>
+            <a class="hero__venue" data-bind-href="venueMap" target="_blank" rel="noopener"><span
+                data-bind="venue">ProDynamiQ, Khanapur</span> ↗</a>
+          </div>
+          <div class="countdown reveal" id="countdown" aria-label="Countdown to ITE Slam Season 2">
+            <div><b data-cd="d">00</b><span>Days</span></div>
+            <div><b data-cd="h">00</b><span>Hours</span></div>
+            <div><b data-cd="m">00</b><span>Min</span></div>
+            <div><b data-cd="s">00</b><span>Sec</span></div>
+          </div>
+          <div class="hero__ctas reveal">
+            <a class="btn btn--gold" href="#join">Be part of Season 2</a>
+            <a class="btn btn--ghost" href="#teams">Meet the teams</a>
+          </div>
+        </div>
+        <figure class="hero__player" id="heroPlayer">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <img id="heroImg" src="/img/hero-player.webp" width="580" height="1020"
+            alt="An ITE player strikes a two-handed backhand" />
+        </figure>
+      </div>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true"><span>Scroll to play</span><i></i></div>
+    </section>
 
-    <div class="lightbox" id="lightbox" hidden>
-      <button class="lightbox__close round" aria-label="Close">✕</button>
-      <button class="lightbox__prev round" aria-label="Previous">←</button>
-      <img alt="" />
-      <button class="lightbox__next round" aria-label="Next">→</button>
+    <!-- STATS -->
+    <section class="stats" aria-label="ITE in numbers">
+      <div class="wrap stats__grid" id="stats"></div>
+      <span class="ball-stop" data-ball="0.9"></span>
+    </section>
+
+    <!-- SEASON 2 -->
+    <section class="season light" id="season">
+      <div class="wrap season__grid">
+        <div class="season__intro">
+          <p class="eyebrow eyebrow--dark reveal">The Slam returns</p>
+          <h2 class="h2 reveal">Eight teams.<br />Eight legends.<br /><em>One Slam.</em></h2>
+          <p class="lead reveal">Season 2 of the ITE Slam brings Hyderabad's finest amateur players together over two
+            days of team tennis. Every team carries the name of a legend of the game, and every point counts toward the
+            title.</p>
+          <span class="ball-stop" data-ball="0.1"></span>
+        </div>
+        <div class="season__cards">
+          <article class="info reveal">
+            <span class="info__k">When</span>
+            <span class="info__v" data-bind="datesLong">Sat 9 – Sun 10 January 2027</span>
+            <a class="info__a" href="#countdown">See the countdown</a>
+          </article>
+          <article class="info reveal">
+            <span class="info__k">Where</span>
+            <span class="info__v" data-bind="venue">ProDynamiQ, Khanapur</span>
+            <a class="info__a" data-bind-href="venueMap" target="_blank" rel="noopener">Open in Maps ↗</a>
+          </article>
+          <article class="info reveal">
+            <span class="info__k">Format</span>
+            <span class="info__v">8 teams · team league</span>
+            <a class="info__a" href="#teams">Meet the teams</a>
+          </article>
+          <article class="info reveal">
+            <span class="info__k">Rule book</span>
+            <span class="info__v" data-bind="ruleBookLabel">Championship Rule Book</span>
+            <a class="info__a" data-bind-href="ruleBook" target="_blank" rel="noopener">Download PDF ↓</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAMS -->
+    <section class="teams" id="teams">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow reveal">Season 2 · The eight</p>
+          <h2 class="h2 reveal">The <em>Teams</em></h2>
+          <p class="lead reveal">Captains are being revealed one by one. Follow <a data-bind-href="instagram"
+              data-bind="instagramHandle" target="_blank" rel="noopener">@ite_tennis_excellence</a> for every
+            announcement.</p>
+        </div>
+        <div class="teams__grid" id="teamsGrid"></div>
+        <div class="pool reveal" id="players">
+          <div class="pool__head">
+            <div>
+              <p class="eyebrow">The draft pool</p>
+              <h3 class="pool__title" data-bind="playersTitle">Season 2 Players</h3>
+              <p class="pool__sub" id="poolSub">Every confirmed player is drafted into one of the eight teams.</p>
+            </div>
+            <div class="pool__count"><b id="poolN">0</b><span>of <i id="poolCap">80</i> spots filled</span></div>
+          </div>
+          <div class="pool__bar"><span id="poolBar"></span></div>
+          <ul class="pool__list" id="poolList"></ul>
+          <a class="btn btn--gold" id="poolCta" href="#join">Register for Season 2</a>
+        </div>
+        <span class="ball-stop" data-ball="0.92" data-ball-y="0.15"></span>
+      </div>
+    </section>
+
+    <!-- HONOURS -->
+    <section class="honours light" id="honours">
+      <div class="wrap">
+        <div class="head head--split">
+          <div>
+            <p class="eyebrow eyebrow--dark reveal" data-bind="honoursSubtitle">ITE Tennis Excellence Championship</p>
+            <h2 class="h2 reveal">Season 1 <em>Honours</em></h2>
+          </div>
+          <p class="lead reveal">Four categories, one hundred plus competitors, and eight names on the honours board.
+            Here's who lifted the silverware.</p>
+        </div>
+        <div class="honours__grid" id="honoursGrid"></div>
+        <span class="ball-stop" data-ball="0.08" data-ball-y="0.3"></span>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow reveal">From the courts</p>
+          <h2 class="h2 reveal">Moments from <em>Season 1</em></h2>
+        </div>
+      </div>
+      <div class="gallery__rail" id="galleryRail" tabindex="0" aria-label="Photo gallery, scroll sideways"></div>
+      <div class="wrap gallery__foot">
+        <div class="gallery__nav">
+          <button class="round" id="galPrev" aria-label="Previous photos">←</button>
+          <button class="round" id="galNext" aria-label="Next photos">→</button>
+        </div>
+        <a class="link-gold" data-bind-href="instagram" target="_blank" rel="noopener">More on Instagram ↗</a>
+      </div>
+      <span class="ball-stop" data-ball="0.9" data-ball-y="0.5"></span>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="partners light" id="partners">
+      <div class="wrap">
+        <div class="head head--center">
+          <p class="eyebrow eyebrow--dark reveal">Our partners</p>
+          <h2 class="h2 reveal">In good <em>company</em></h2>
+        </div>
+        <div class="partners__grid" id="partnersGrid"></div>
+        <div class="partner-cta reveal">
+          <div>
+            <h3>Partner with ITE</h3>
+            <p>Put your brand in front of Hyderabad's most dedicated tennis community, on court, on stream and on
+              social.</p>
+          </div>
+          <a class="btn btn--dark" id="partnerMail" href="#">Become a partner</a>
+        </div>
+        <span class="ball-stop" data-ball="0.12" data-ball-y="0.6"></span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="wrap about__grid">
+        <div class="about__crest reveal">
+          <img src="/img/ite-crest.webp" alt="The ITE crest" width="900" height="900" loading="lazy" />
+        </div>
+        <div>
+          <p class="eyebrow reveal">About ITE</p>
+          <h2 class="h2 reveal">Built by players.<br /><em>For a stronger tomorrow.</em></h2>
+          <p class="lead reveal">International Tennis Excellence was founded in 2017 by Visakh, together with community
+            leads Pruthvi and Srinivas Tippani: players who simply love the game. Since then we've grown into one of
+            Hyderabad's most active tennis communities, with tournaments, team leagues, Grand Slam match gatherings and
+            contests that bring players of every age together.</p>
+          <ul class="pillars reveal">
+            <li><b>Play</b><span>Competitive formats for every level, from Open to 40+.</span></li>
+            <li><b>Compete</b><span>Organised draws, fair rules and real silverware.</span></li>
+            <li><b>Conquer</b><span>A community that pushes you to raise your game.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="join" id="join">
+      <div class="wrap join__box">
+        <p class="eyebrow reveal">Season 2 · January 2027</p>
+        <h2 class="h2 h2--xl reveal">Your court is <em>waiting.</em></h2>
+        <p class="lead reveal" id="joinLead">Registrations open soon. Join the ITE WhatsApp community to be first in
+          line for Season 2 updates, draws and match-day news.</p>
+        <div class="join__target" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="ball-stop ball-stop--end" data-ball="0.5" data-ball-y="0.5" id="ballEnd"></span>
+        <div class="join__ctas reveal">
+          <a class="btn btn--gold btn--lg" id="registerBtn" data-bind-href="whatsappGroup" target="_blank"
+            rel="noopener">Join the WhatsApp community</a>
+          <a class="btn btn--ghost btn--lg" data-bind-href="ruleBook" target="_blank" rel="noopener">Download rule
+            book</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="wrap contact__grid">
+        <div>
+          <p class="eyebrow reveal">Get in touch</p>
+          <h2 class="h2 reveal">Talk to <em>us</em></h2>
+          <p class="lead reveal">Questions about Season 2, teams or partnerships? Call, write or message, and we'll get
+            back to you.</p>
+        </div>
+        <div class="contact__list" id="contactList"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="legal" id="legal" hidden></section>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <img src="/img/ite-logo-horizontal.webp" alt="ITE · International Tennis Excellence" width="220" height="64"
+          loading="lazy" />
+        <p>Built by players · For a stronger tomorrow</p>
+      </div>
+      <div class="footer__social" id="footerSocial"></div>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="#/privacy">Privacy</a>
+        <a href="#/terms">Terms</a>
+        <a href="#/cookies">Cookies</a>
+      </nav>
     </div>
+    <p class="footer__copy wrap">© <span id="year">2026</span> ITE · International Tennis Excellence, Hyderabad</p>
+  </footer>
 
-    <div class="ball-layer" id="ballLayer" aria-hidden="true">
-      <div class="ball-shadow" id="ballShadow"></div>
-      <div class="ball" id="ball"><i></i></div>
-    </div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close round" aria-label="Close">✕</button>
+    <button class="lightbox__prev round" aria-label="Previous">←</button>
+    <img alt="" />
+    <button class="lightbox__next round" aria-label="Next">→</button>
+  </div>
 
-    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+  <div class="ball-layer" id="ballLayer" aria-hidden="true">
+    <div class="ball-shadow" id="ballShadow"></div>
+    <div class="ball" id="ball"><i></i></div>
+  </div>
+
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    </style>
+  </noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
