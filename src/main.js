@@ -208,7 +208,7 @@ $('#partnerMail').href = `mailto:${contact.email}?subject=${encodeURIComponent('
 /* ---------------- contact ---------------- */
 const tel = (p) => `+91${String(p).replace(/\D/g, '').slice(-10)}`;
 const cards = [
-  ...contact.people.map((p) => ({ href: `tel:${tel(p.phone)}`, ic: I.phone, k: `${p.name}${p.role ? ` · ${p.role}` : ''}`, v: p.phone })),
+  ...contact.people.map((p, i) => ({ href: `tel:${tel(p.phone)}`, ic: I.phone, k: p.role || 'Call', v: p.name, n: p.phone, wide: i === 0 && contact.people.length % 2 === 1 })),
   { href: contact.whatsappGroup, ic: I.wa, k: 'WhatsApp community', v: 'Join the ITE group', ext: true, wide: true },
   { href: `mailto:${contact.email}`, ic: I.mail, k: 'Email', v: contact.email, wide: true },
   { href: contact.instagram, ic: I.ig, k: 'Instagram', v: contact.instagramHandle, ext: true },
@@ -216,7 +216,7 @@ const cards = [
 ].filter((c) => c.href && !/undefined/.test(c.href));
 $('#contactList').innerHTML = cards.map((c, i) => `
   <a class="cc reveal${c.wide ? ' cc--wide' : ''}" style="--d:${i * 0.06}s" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ''}>
-    <span class="cc__ic">${c.ic}</span><span class="cc__t"><small>${esc(c.k)}</small><span>${esc(c.v)}</span></span>
+    <span class="cc__ic">${c.ic}</span><span class="cc__t"><small>${esc(c.k)}</small><span>${esc(c.v)}</span>${c.n ? `<span class="cc__n">${esc(c.n)}</span>` : ''}</span>
   </a>`).join('');
 $('#footerSocial').innerHTML = [
   [contact.instagram, I.ig, 'Instagram'], [contact.youtube, I.yt, 'YouTube'],

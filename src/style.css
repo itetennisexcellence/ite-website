@@ -1678,6 +1678,14 @@ section {
   grid-column: 1 / -1;
 }
 
+.cc__t .cc__n {
+  color: var(--ch-hi);
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- footer ---------- */
 .footer {
   background: #03130e;
