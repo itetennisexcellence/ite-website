@@ -292,16 +292,19 @@ setTimeout(onImg, 1500);
 /* ---------------- the ball's journey ---------------- */
 const ball = $('#ball'); const shadow = $('#ballShadow'); const layer = $('#ballLayer');
 const RACKET = { x: 0.7466, y: 0.296 }; // racket face on the hero cut-out
-let stops = []; let layoutAt = 0;
+let stops = []; let racketBase = { x: 0, y: 0 }; let lastW = 0;
+const joinTarget = $('.join__target'); let landed = false;
 const docTop = (el) => el.getBoundingClientRect().top + scrollY;
 function layout() {
   const vw = document.documentElement.clientWidth;
   const r = heroImg.getBoundingClientRect();
-  const first = { x: r.left + r.width * RACKET.x, y: r.top + scrollY + r.height * RACKET.y, el: null };
+  const px = parseFloat(player.style.getPropertyValue('--px')) || 0; const py = parseFloat(player.style.getPropertyValue('--py')) || 0;
+  racketBase = { x: r.left - px + r.width * RACKET.x, y: r.top - py + scrollY + r.height * RACKET.y };
+  const first = { x: racketBase.x + px, y: racketBase.y + py, el: null };
   const list = $$('.ball-stop').map((el) => {
     let x; let y;
     if (el.id === 'ballEnd') {
-      const t = $('.join__target').getBoundingClientRect();
+      const t = joinTarget.getBoundingClientRect();
       x = t.left + t.width / 2; y = t.top + scrollY + t.height / 2;
     } else {
       const p = el.parentElement.getBoundingClientRect();
@@ -313,14 +316,18 @@ function layout() {
   }).filter((s) => s.y > first.y + 40).sort((a, b) => a.y - b.y);
   stops = [first, ...list];
   layer.style.height = `${document.documentElement.scrollHeight}px`;
-  layoutAt = performance.now();
+  lastW = vw;
 }
+let layoutQueued = false;
+const queueLayout = () => { if (layoutQueued) return; layoutQueued = true; requestAnimationFrame(() => { layoutQueued = false; layout(); }); };
+let parX = 0; let parY = 0;
 
 const pos = { x: -100, y: 0 }; const tgt = { x: 0, y: 0 };
 let rot = 0; let seg = 0; let mode = 'idle'; let introT0 = 0; let lastT = performance.now(); let lift = 0;
 const TRAILS = 7; const trail = [];
 for (let i = 0; i < TRAILS; i++) { const d = document.createElement('div'); d.className = 'ball-trail'; d.style.opacity = 0; layer.insertBefore(d, ball); trail.push({ el: d, x: 0, y: 0 }); }
-const hist = [];
+const HN = 24; const hist = Array.from({ length: HN }, () => ({ x: 0, y: 0 })); let hi = 0; let filled = 0;
+let still = 0;
 function impact(x, y) {
   const d = document.createElement('div'); d.className = 'impact';
   d.style.transform = 'none'; d.style.left = `${x}px`; d.style.top = `${y}px`;
@@ -340,8 +347,8 @@ function target() {
 
 function frame(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-  if (now - layoutAt > 1200 || !stops.length) layout();
-  if (scrollY < innerHeight * 1.5) { const r = heroImg.getBoundingClientRect(); stops[0].x = r.left + r.width * RACKET.x; stops[0].y = r.top + scrollY + r.height * RACKET.y; }
+  if (!stops.length) layout();
+  stops[0].x = racketBase.x + parX; stops[0].y = racketBase.y + parY;
   let hop = 0; let sx = 1;
   if (mode === 'intro') {
     const p = Math.min(1, (now - introT0) / 1100);
@@ -357,7 +364,7 @@ function frame(now) {
     const k = 1 - Math.pow(1 - 0.2, dt * 60);
     pos.x += (t.x - pos.x) * k; pos.y += (t.y - pos.y) * k;
     hop = t.hop;
-    $('.join__target').classList.toggle('is-landed', t.end);
+    if (t.end !== landed) { landed = t.end; joinTarget.classList.toggle('is-landed', landed); }
     if (t.seg !== seg) {
       const s = stops[Math.max(t.seg, seg)];
       if (s && Math.abs(t.seg - seg) === 1) { impact(s.x, s.y); if (s.el) s.el.parentElement.classList.add('ball-hit'); }
@@ -365,18 +372,22 @@ function frame(now) {
     }
   }
   lift += (hop - lift) * 0.2;
-  const speed = Math.hypot(pos.x - (hist[0]?.x ?? pos.x), pos.y - (hist[0]?.y ?? pos.y));
+  const prev = hist[(hi + HN - 1) % HN];
+  const speed = filled ? Math.hypot(pos.x - prev.x, pos.y - prev.y) : 0;
+  // when nothing is moving, skip all style writes so scrolling stays smooth
+  still = speed < 0.05 && mode !== 'intro' ? still + 1 : 0;
+  if (still > 30) { requestAnimationFrame(frame); return; }
   rot += speed * 2.2;
   sx = 1 + lift * 0.28;
   ball.style.transform = `translate3d(${pos.x}px,${pos.y}px,0) scale(${sx})`;
   ball.style.setProperty('--rot', `${rot}deg`);
   shadow.style.transform = `translate3d(${pos.x + lift * 14}px,${pos.y + 22 + lift * 46}px,0) scale(${1 - lift * 0.4})`;
   shadow.style.opacity = mode === 'idle' ? 0 : (0.5 - lift * 0.3);
-  hist.unshift({ x: pos.x, y: pos.y }); hist.length = 24;
+  hist[hi].x = pos.x; hist[hi].y = pos.y; hi = (hi + 1) % HN; filled = Math.min(HN, filled + 1);
   const fade = Math.min(1, speed / 14);
   trail.forEach((tr, i) => {
-    const h = hist[(i + 1) * 3] || hist[hist.length - 1];
-    if (!h) return;
+    const back = Math.min(filled, (i + 1) * 3);
+    const h = hist[(hi - back + HN * 2) % HN];
     tr.el.style.transform = `translate3d(${h.x}px,${h.y}px,0) scale(${1 - i * 0.11})`;
     tr.el.style.opacity = mode === 'idle' ? 0 : fade * (0.5 - i * 0.065);
   });
@@ -392,16 +403,20 @@ function startBall() {
 }
 const startWhenReady = () => setTimeout(startBall, 650);
 (heroImg.complete && heroImg.naturalWidth) ? startWhenReady() : heroImg.addEventListener('load', startWhenReady, { once: true });
-window.addEventListener('resize', () => { layout(); });
-window.addEventListener('load', layout);
+// phones resize the viewport when the address bar hides or shows; only re-measure when the width changes
+window.addEventListener('resize', () => { if (document.documentElement.clientWidth !== lastW) queueLayout(); });
+window.addEventListener('load', queueLayout);
+if ('ResizeObserver' in window) new ResizeObserver(queueLayout).observe($('#home'));
+document.fonts?.ready.then(queueLayout);
 
 /* ---------------- scroll: nav + parallax ---------------- */
 const hint = $('#scrollHint');
-let ticking = false;
+let ticking = false; let navSolid = null;
 function onScroll() {
   ticking = false;
   const y = scrollY;
-  nav.classList.toggle('is-solid', y > 30);
+  const solid = y > 30;
+  if (solid !== navSolid) { navSolid = solid; nav.classList.toggle('is-solid', solid); }
   if (hint) hint.style.opacity = y > 60 ? 0 : 1;
   if (!reduced && y < innerHeight * 1.2) {
     hero.style.setProperty('--word-y', `${y * 0.25}px`);
@@ -411,9 +426,11 @@ function onScroll() {
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 if (finePointer && !reduced) {
-  const pl = () => { player.style.setProperty('--px', `${mx * -8}px`); player.style.setProperty('--py', `${my * -6}px`); requestAnimationFrame(pl); };
-  // keep the racket anchor accurate: the ball follows the image's real position via layout()
-  requestAnimationFrame(pl);
+  hero.addEventListener('pointermove', () => {
+    parX = mx * -8; parY = my * -6;
+    player.style.setProperty('--px', `${parX}px`); player.style.setProperty('--py', `${parY}px`);
+    still = 0;
+  });
 }
 
 /* ---------------- legal routes ---------------- */
@@ -423,7 +440,7 @@ function route() {
   if (m) {
     legal.innerHTML = renderLegal(m[1], contact.email);
     legal.hidden = false; main.hidden = true; layer.style.display = 'none';
-    nav.classList.add('is-solid'); window.scrollTo(0, 0);
+    navSolid = true; nav.classList.add('is-solid'); window.scrollTo(0, 0);
     document.title = `${m[1][0].toUpperCase() + m[1].slice(1)} · ITE`;
   } else if (!legal.hidden) {
     legal.hidden = true; main.hidden = false; layer.style.display = '';

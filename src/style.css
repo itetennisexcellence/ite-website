@@ -40,6 +40,8 @@
 }
 
 html {
+  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 12px);
   -webkit-text-size-adjust: 100%;
@@ -49,6 +51,7 @@ body {
   margin: 0;
   position: relative;
   overflow-x: hidden;
+  overflow-x: clip;
   background: var(--em-900);
   color: var(--ivory);
   font: 400 17px/1.6 var(--sans);
@@ -322,7 +325,9 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 0 max(24px, calc((100% - 1280px) / 2));
-  transition: height .4s;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: layout style;
 }
 
 .nav::before {
@@ -332,10 +337,6 @@ a {
   z-index: -1;
   background: rgba(5, 26, 20, 0);
   transition: background .4s, box-shadow .4s;
-}
-
-.nav.is-solid {
-  --nav-h: 64px;
 }
 
 .nav.is-solid::before,
@@ -351,13 +352,8 @@ a {
 }
 
 .nav__brand img {
-  height: 46px;
+  height: 44px;
   width: auto;
-  transition: height .4s;
-}
-
-.nav.is-solid .nav__brand img {
-  height: 40px;
 }
 
 .nav__links {
@@ -1474,15 +1470,16 @@ section {
 
 .about__crest img {
   position: relative;
-  width: 100%;
-  max-width: 440px;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  object-fit: contain;
   margin: auto;
   animation: float 8s ease-in-out infinite;
 }
 
 @keyframes float {
   50% {
-    transform: translateY(-12px) rotate(-1.5deg);
+    transform: translateY(-10px);
   }
 }
 
@@ -1816,6 +1813,8 @@ section {
   height: 0;
   z-index: 40;
   pointer-events: none;
+  overflow: hidden;
+  contain: strict;
 }
 
 .ball,
@@ -2079,7 +2078,7 @@ section {
   }
 
   .about__crest img {
-    max-width: 280px;
+    width: min(100%, 280px);
   }
 
   .scroll-hint {
@@ -2260,6 +2259,31 @@ section {
   .join .eyebrow::after,
   .head--center .eyebrow::before,
   .head--center .eyebrow::after {
+    display: none;
+  }
+}
+
+@media (max-width: 960px),
+(pointer: coarse) {
+
+  .nav.is-solid::before,
+  .nav.menu-open::before {
+    background: #061d16;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .countdown div,
+  .hon__cat {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hon__cat {
+    background: rgba(5, 26, 20, .88);
+  }
+
+  .ball-trail {
     display: none;
   }
 }
