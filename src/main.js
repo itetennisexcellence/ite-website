@@ -117,11 +117,7 @@ function showPool(names) {
     : n && cap - n <= 10 ? `Only ${cap - n} spot${cap - n === 1 ? '' : 's'} left. Register now to make the draft.`
       : n ? `${cap - n} spots left. Every confirmed player is drafted into one of the eight teams.`
         : 'Registrations are open. Be one of the first names in the draft pool.';
-  if (players.showNames) {
-    const more = n - PREVIEW;
-    $('#poolList').innerHTML = names.slice(0, PREVIEW).map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')
-      + (more > 0 ? `<li class="pool__more" style="--i:${PREVIEW}">+${more} more</li>` : '');
-  }
+  $('#poolList').innerHTML = ''; // names live on the players page only
   $('#poolAll').hidden = !players.showNames || n === 0;
   if (!$('#roster').hidden) renderRoster();
   if (full) { const c = $('#poolCta'); c.textContent = 'Join the WhatsApp community'; c.href = contact.whatsappGroup; }
