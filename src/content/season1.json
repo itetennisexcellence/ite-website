@@ -1,0 +1,95 @@
+{
+  "eyebrow": "Where it started · 14 September 2024",
+  "title": "A glance at Season 1",
+  "intro": "The ITE Legends League, Season 1: four legend teams, one long day of tennis at Firefox Sports, Moinabad. Two years on, the Slam is back on the same courts.",
+  "items": [
+    {
+      "image": "/img/s1-field.webp",
+      "thumb": "/img/s1-field-sm.webp",
+      "alt": "The whole Season 1 field together on court",
+      "caption": "Everyone, one frame",
+      "size": "wide",
+      "focus": "50% 60%"
+    },
+    {
+      "image": "/img/s1-trophies.webp",
+      "thumb": "/img/s1-trophies-sm.webp",
+      "alt": "A row of ITE Legends League trophies waiting on the bench",
+      "caption": "The silverware, waiting",
+      "size": "small",
+      "focus": "50% 50%"
+    },
+    {
+      "image": "/img/s1-serve.webp",
+      "thumb": "/img/s1-serve-sm.webp",
+      "alt": "A player tosses the ball high to serve",
+      "caption": "Serve's up",
+      "size": "tall",
+      "focus": "50% 40%"
+    },
+    {
+      "image": "/img/s1-handover.webp",
+      "thumb": "/img/s1-handover-sm.webp",
+      "alt": "A trophy handed over at the prize ceremony",
+      "caption": "The handover",
+      "size": "tall",
+      "focus": "50% 60%"
+    },
+    {
+      "image": "/img/s1-selfie.webp",
+      "thumb": "/img/s1-selfie-sm.webp",
+      "alt": "Players crowd into a selfie with their trophies",
+      "caption": "Selfie with the silverware",
+      "size": "wide",
+      "focus": "50% 45%"
+    },
+    {
+      "image": "/img/s1-double.webp",
+      "thumb": "/img/s1-double-sm.webp",
+      "alt": "Two players at the net, holding their trophies",
+      "caption": "Double the silverware",
+      "size": "tall",
+      "focus": "50% 45%"
+    },
+    {
+      "image": "/img/s1-team.webp",
+      "thumb": "/img/s1-team-sm.webp",
+      "alt": "A team lines up at the net, each player holding a trophy",
+      "caption": "Trophies in hand",
+      "size": "wide",
+      "focus": "50% 28%"
+    },
+    {
+      "image": "/img/s1-duo.webp",
+      "thumb": "/img/s1-duo-sm.webp",
+      "alt": "Two players pose with peace signs on court",
+      "caption": "Partners in crime",
+      "size": "tall",
+      "focus": "50% 45%"
+    },
+    {
+      "image": "/img/s1-huddle.webp",
+      "thumb": "/img/s1-huddle-sm.webp",
+      "alt": "A team sits in a circle on court, planning the line-up",
+      "caption": "Team talk, courtside",
+      "size": "wide",
+      "focus": "50% 50%"
+    },
+    {
+      "image": "/img/s1-courtside.webp",
+      "thumb": "/img/s1-courtside-sm.webp",
+      "alt": "Players relax courtside between matches",
+      "caption": "Between matches",
+      "size": "wide",
+      "focus": "50% 55%"
+    },
+    {
+      "image": "/img/s1-proud.webp",
+      "thumb": "/img/s1-proud-sm.webp",
+      "alt": "A smiling player holds up his trophy at the net",
+      "caption": "Proud moment",
+      "size": "small",
+      "focus": "50% 62%"
+    }
+  ]
+}

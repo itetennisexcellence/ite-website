@@ -3,6 +3,7 @@ import stats from './content/stats.json';
 import teams from './content/teams.json';
 import honours from './content/honours.json';
 import gallery from './content/gallery.json';
+import season1 from './content/season1.json';
 import sponsors from './content/sponsors.json';
 import contact from './content/contact.json';
 import players from './content/players.json';
@@ -115,8 +116,8 @@ function showPool(names) {
   $('#poolSub').textContent = full
     ? 'The pool is full. Join the WhatsApp community to hear about the waitlist and the next season.'
     : n && cap - n <= 10 ? `Only ${cap - n} spot${cap - n === 1 ? '' : 's'} left. Register now to make the draft.`
-      : n ? `${cap - n} spots left. Every confirmed player is drafted into one of the eight teams.`
-        : 'Registrations are open. Be one of the first names in the draft pool.';
+    : n ? `${cap - n} spots left. Every confirmed player is drafted into one of the eight teams.`
+      : 'Registrations are open. Be one of the first names in the draft pool.';
   $('#poolList').innerHTML = ''; // names live on the players page only
   $('#poolAll').hidden = !players.showNames || n === 0;
   if (!$('#roster').hidden) renderRoster();
@@ -128,7 +129,7 @@ if (/^https:\/\//.test(players.sheetCsvUrl || '')) {
   fetch(players.sheetCsvUrl, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').then((t) => {
     const names = parseCsv(t).map((r) => (r[0] || '').trim()).filter((x) => x && !/^(name|player|players|full name)$/i.test(x));
     showPool([...new Set(names)]);
-  }).catch(() => { });
+  }).catch(() => {});
 }
 
 /* ---------------- stats ---------------- */
@@ -200,9 +201,28 @@ let drag = null; let moved = false;
 rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: rail.scrollLeft }; moved = false; });
 window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) { moved = true; rail.classList.add('is-drag'); } rail.scrollLeft = drag.s - dx; });
 window.addEventListener('pointerup', () => { drag = null; rail.classList.remove('is-drag'); });
-const lb = $('#lightbox'); const lbImg = $('img', lb); let lbI = 0;
-const showLb = (i) => { lbI = (i + gallery.items.length) % gallery.items.length; const g = gallery.items[lbI]; lbImg.src = g.image; lbImg.alt = g.alt; };
-rail.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (!b || moved) return; showLb(+b.dataset.i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lightbox__close').focus(); });
+const lb = $('#lightbox'); const lbImg = $('img', lb); let lbI = 0; let lbList = gallery.items;
+const showLb = (i) => { lbI = (i + lbList.length) % lbList.length; const g = lbList[lbI]; lbImg.src = g.image; lbImg.alt = g.alt; };
+const openLb = (list, i) => { lbList = list; showLb(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lightbox__close').focus(); };
+rail.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (!b || moved) return; openLb(gallery.items, +b.dataset.i); });
+
+/* ---------------- season 1 throwback ---------------- */
+const s1Grid = $('#s1Grid');
+if (s1Grid && season1.items && season1.items.length) {
+  if (season1.eyebrow) $('#s1Eyebrow').textContent = season1.eyebrow;
+  if (season1.title) {
+    const w = season1.title.trim().split(/\s+/);
+    const tail = w.length > 2 ? w.splice(-2).join(' ') : w.splice(-1).join(' ');
+    $('#s1Title').innerHTML = `${esc(w.join(' '))} <em>${esc(tail)}</em>`;
+  }
+  $('#s1Intro').textContent = season1.intro || '';
+  s1Grid.innerHTML = season1.items.map((g, i) => `
+    <button class="pol pol--${esc(g.size || 'small')} reveal" style="--d:${(i % 4) * 0.07}s" data-i="${i}" aria-label="Open photo: ${esc(g.alt)}">
+      <span class="pol__img"><img src="${esc(g.thumb || g.image)}" srcset="${esc(g.thumb || g.image)} 760w, ${esc(g.image)} 1600w" sizes="(max-width: 700px) 100vw, 50vw" alt="${esc(g.alt)}" loading="lazy" style="object-position:${esc(g.focus || '50% 50%')}" /></span>
+      ${g.caption ? `<span class="pol__cap">${esc(g.caption)}</span>` : ''}
+    </button>`).join('');
+  s1Grid.addEventListener('click', (e) => { const b = e.target.closest('.pol'); if (!b) return; openLb(season1.items, +b.dataset.i); });
+} else if (s1Grid) { $('#season1').hidden = true; }
 const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; };
 $('.lightbox__close').onclick = closeLb;
 $('.lightbox__prev').onclick = () => showLb(lbI - 1);
