@@ -74,6 +74,19 @@ if (regOpen) {
   $('.hero__ctas .btn--gold').textContent = 'Register now';
 }
 
+/* ---------------- safety: add newer page parts if an older index.html is deployed ---------------- */
+if (!document.getElementById('roster')) {
+  const r = document.createElement('section'); r.className = 'roster'; r.id = 'roster'; r.hidden = true;
+  (document.getElementById('legal') || document.body).after(r);
+}
+if (!document.getElementById('poolAll') && document.getElementById('poolCta')) {
+  const btn = document.createElement('a'); btn.className = 'btn btn--ghost'; btn.id = 'poolAll'; btn.href = '#/players'; btn.hidden = true;
+  btn.textContent = 'View all players →';
+  const cta = document.getElementById('poolCta');
+  const wrap = document.createElement('div'); wrap.className = 'pool__ctas';
+  cta.parentNode.insertBefore(wrap, cta); wrap.append(cta, btn);
+}
+
 /* ---------------- player pool (from a published Google Sheet) ---------------- */
 const cap = Number(players.capacity) || 0;
 $('#poolCap').textContent = cap;
