@@ -90,17 +90,27 @@ function parseCsv(t) {
   if (cell || row.length) { row.push(cell); rows.push(row); }
   return rows;
 }
+let poolNames = [];
+const PREVIEW = 12;
+const initials = (x) => x.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 function showPool(names) {
+  poolNames = names;
   const n = names.length;
   const full = cap && n >= cap;
-  $('#poolN').dataset.count = n; $('#poolN').textContent = n;
+  $('#poolN').textContent = n;
   requestAnimationFrame(() => { $('#poolBar').style.width = cap ? `${Math.min(100, (n / cap) * 100)}%` : '0'; });
   $('#poolSub').textContent = full
     ? 'The pool is full. Join the WhatsApp community to hear about the waitlist and the next season.'
     : n && cap - n <= 10 ? `Only ${cap - n} spot${cap - n === 1 ? '' : 's'} left. Register now to make the draft.`
       : n ? `${cap - n} spots left. Every confirmed player is drafted into one of the eight teams.`
         : 'Registrations are open. Be one of the first names in the draft pool.';
-  if (players.showNames) $('#poolList').innerHTML = names.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('');
+  if (players.showNames) {
+    const more = n - PREVIEW;
+    $('#poolList').innerHTML = names.slice(0, PREVIEW).map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')
+      + (more > 0 ? `<li class="pool__more" style="--i:${PREVIEW}">+${more} more</li>` : '');
+  }
+  $('#poolAll').hidden = !players.showNames || n === 0;
+  if (!$('#roster').hidden) renderRoster();
   if (full) { const c = $('#poolCta'); c.textContent = 'Join the WhatsApp community'; c.href = contact.whatsappGroup; }
   if (!regOpen && !full) { $('#poolCta').href = '#join'; $('#poolCta').removeAttribute('target'); }
 }
@@ -434,8 +444,53 @@ if (finePointer && !reduced) {
 }
 
 /* ---------------- legal routes ---------------- */
-const main = $('#home'); const legal = $('#legal');
+const main = $('#home'); const legal = $('#legal'); const roster = $('#roster');
+function renderRoster() {
+  const n = poolNames.length; const left = Math.max(0, cap - n);
+  roster.innerHTML = `
+    <div class="wrap roster__wrap">
+      <a class="back" href="#players">← Back to home</a>
+      <p class="eyebrow">ITE Slam · Season 2</p>
+      <h1 class="roster__title">The <em>Draft Pool</em></h1>
+      <p class="lead">Every confirmed player for Season 2. All of them will be drafted into one of the eight teams.</p>
+      <div class="roster__stats">
+        <div><b>${n}</b><span>Confirmed</span></div>
+        <div><b>${left}</b><span>Spots left</span></div>
+        <div><b>${cap}</b><span>Total spots</span></div>
+      </div>
+      <div class="pool__bar"><span style="width:${cap ? Math.min(100, (n / cap) * 100) : 0}%"></span></div>
+      ${n ? `<label class="roster__search"><span class="sr">Search players</span><input id="rosterQ" type="search" placeholder="Search a name" autocomplete="off" /></label>
+      <ol class="roster__grid" id="rosterGrid">${poolNames.map((x, i) => `<li class="pc" data-q="${esc(x.toLowerCase())}" style="--i:${Math.min(i, 30)}"><span class="pc__no">${String(i + 1).padStart(2, '0')}</span><span class="pc__mono">${esc(initials(x))}</span><span class="pc__name">${esc(x)}</span></li>`).join('')}</ol>
+      <p class="roster__none" id="rosterNone" hidden>No player matches that name.</p>`
+      : '<p class="roster__empty">Registrations are open. The first confirmed names will appear here soon.</p>'}
+      <div class="roster__cta">
+        ${left ? `<a class="btn btn--gold" href="${esc(regOpen ? event.registrationUrl : '#join')}"${regOpen ? ' target="_blank" rel="noopener"' : ''}>Register for Season 2</a>` : ''}
+        <a class="btn btn--ghost" href="${esc(contact.whatsappGroup)}" target="_blank" rel="noopener">Join the WhatsApp community</a>
+      </div>
+    </div>`;
+  const q = $('#rosterQ');
+  if (q) q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase(); let shown = 0;
+    $$('.pc', roster).forEach((c) => { const ok = !v || c.dataset.q.includes(v); c.hidden = !ok; shown += ok; });
+    $('#rosterNone').hidden = shown > 0;
+  });
+}
 function route() {
+  if (location.hash === '#/players') {
+    renderRoster();
+    roster.hidden = false; legal.hidden = true; main.hidden = true; layer.style.display = 'none';
+    navSolid = true; nav.classList.add('is-solid'); window.scrollTo(0, 0);
+    document.title = 'Season 2 Players · ITE Slam';
+    return;
+  }
+  if (!roster.hidden && !/^#\/(privacy|terms|cookies)$/.test(location.hash)) {
+    roster.hidden = true; main.hidden = false; layer.style.display = '';
+    document.title = 'ITE Slam Season 2 · International Tennis Excellence, Hyderabad';
+    layout();
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    return;
+  }
+  roster.hidden = true;
   const m = location.hash.match(/^#\/(privacy|terms|cookies)$/);
   if (m) {
     legal.innerHTML = renderLegal(m[1], contact.email);

@@ -1081,12 +1081,242 @@ section {
   }
 }
 
+.pool__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pool__ctas [hidden] {
+  display: none;
+}
+
+.pool__list li.pool__more {
+  border-style: dashed;
+  color: var(--ch-hi);
+  background: transparent;
+}
+
 @media (max-width: 620px) {
   .pool__count {
     text-align: left;
   }
 
   .pool .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- players page ---------- */
+.roster {
+  min-height: 100vh;
+  padding: calc(var(--nav-h) + 50px) 0 100px;
+  background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(29, 106, 83, .45), transparent 70%), var(--em-950);
+}
+
+.roster[hidden] {
+  display: none;
+}
+
+.roster .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 18px;
+  color: var(--ch);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.roster .back:hover {
+  color: var(--ch-pale);
+}
+
+.roster__title {
+  font: 700 clamp(40px, 7vw, 84px)/1.02 var(--serif);
+  margin: 0 0 18px;
+}
+
+.roster__title em {
+  font-style: normal;
+  background: linear-gradient(120deg, var(--ch-pale), var(--ch) 40%, var(--ch-hi) 60%, var(--ch-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.roster__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 34px 0 22px;
+  max-width: 640px;
+}
+
+.roster__stats div {
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(200, 174, 120, .24);
+  background: rgba(255, 255, 255, .03);
+}
+
+.roster__stats b {
+  display: block;
+  font: 700 clamp(32px, 4vw, 46px)/1 var(--serif);
+  color: var(--ch-pale);
+  font-variant-numeric: tabular-nums;
+}
+
+.roster__stats span {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ch);
+}
+
+.roster .pool__bar {
+  max-width: 640px;
+}
+
+.roster .pool__bar span {
+  transition: none;
+}
+
+.roster__search {
+  display: block;
+  max-width: 420px;
+  margin: 34px 0 22px;
+}
+
+.roster__search input {
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 174, 120, .35);
+  background: rgba(255, 255, 255, .04);
+  color: var(--ivory);
+  font: 400 16px var(--sans);
+}
+
+.roster__search input::placeholder {
+  color: rgba(244, 239, 228, .45);
+}
+
+.roster__search input:focus {
+  outline: none;
+  border-color: var(--ch);
+  background: rgba(255, 255, 255, .07);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.roster__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.pc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(200, 174, 120, .2);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01));
+  animation: chip .6s var(--ease) both;
+  animation-delay: calc(var(--i) * 30ms);
+  transition: border-color .3s, transform .3s var(--ease);
+  min-width: 0;
+}
+
+.pc[hidden] {
+  display: none;
+}
+
+.pc:hover {
+  border-color: var(--ch);
+  transform: translateY(-2px);
+}
+
+.pc__no {
+  font: 600 12px/1 var(--sans);
+  color: var(--ch-deep);
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  width: 22px;
+  flex: none;
+}
+
+.pc__mono {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ch-pale), var(--ch));
+  color: var(--em-950);
+  font: 700 15px/1 var(--serif);
+}
+
+.pc__name {
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ivory);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roster__none,
+.roster__empty {
+  color: rgba(244, 239, 228, .7);
+  margin: 20px 0;
+}
+
+.roster__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 44px;
+}
+
+@media (max-width: 620px) {
+  .roster__stats {
+    gap: 8px;
+  }
+
+  .roster__stats div {
+    padding: 14px 12px;
+  }
+
+  .roster__stats span {
+    font-size: 9px;
+    letter-spacing: .16em;
+  }
+
+  .roster__grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .roster__cta .btn {
     width: 100%;
   }
 }
