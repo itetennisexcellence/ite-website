@@ -106,6 +106,46 @@ collections:
               - { label: "Smaller version (optional)", name: thumb, widget: image, required: false }
               - { label: "Description", name: alt, widget: string }
 
+  - name: coaching
+    label: "Coaching"
+    files:
+      - name: coaching
+        label: "Coaching with Visakh"
+        file: src/content/coaching.json
+        format: json
+        fields:
+          - { label: "Small line above the heading", name: eyebrow, widget: string }
+          - { label: "Heading (last three words turn gold)", name: title, widget: string }
+          - { label: "Intro text", name: intro, widget: text }
+          - { label: "Portrait photo", name: portrait, widget: image }
+          - { label: "Portrait description", name: portraitAlt, widget: string }
+          - { label: "Badge on the photo", name: badge, widget: string, required: false }
+          - name: stats
+            label: "Big numbers"
+            widget: list
+            fields:
+              - { label: "Number or short text", name: value, widget: string }
+              - { label: "Label", name: label, widget: string }
+          - { label: "Credentials (one per line item)", name: credentials, widget: list, field: { label: Credential, name: credential, widget: string } }
+          - name: programs
+            label: "Programs"
+            widget: list
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: text, widget: text }
+          - name: photos
+            label: "Action photos"
+            widget: list
+            fields:
+              - { label: "Photo", name: image, widget: image }
+              - { label: "Description", name: alt, widget: string }
+          - { label: "WhatsApp number (with 91, digits only)", name: whatsapp, widget: string }
+          - { label: "WhatsApp pre-filled message", name: whatsappMessage, widget: string }
+          - { label: "Phone shown on the button", name: phone, widget: string }
+          - { label: "Small note under the buttons", name: note, widget: string, required: false }
+          - { label: "Instagram username (without @)", name: instagram, widget: string, required: false }
+          - { label: "Email", name: email, widget: string, required: false }
+
   - name: season1
     label: "Season 1 throwback"
     files:

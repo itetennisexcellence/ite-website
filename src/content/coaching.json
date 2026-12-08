@@ -1,0 +1,70 @@
+{
+  "eyebrow": "Coaching · Hyderabad",
+  "title": "Train with Visakh V S",
+  "intro": "ITE's founder is also a certified coach with three decades on court. From a five-time Kerala state junior champion to representing India at the World Team Championship, Visakh now helps players of every level build better technique, smarter match play and a stronger mindset.",
+  "portrait": "/img/coach-visakh.webp",
+  "portraitAlt": "Visakh V S smiling courtside",
+  "badge": "ATP & ITF certified coach",
+  "stats": [
+    {
+      "value": "30",
+      "label": "Years on court"
+    },
+    {
+      "value": "5×",
+      "label": "Kerala State Junior Champion"
+    },
+    {
+      "value": "India",
+      "label": "Represented at the World Team Championship (35+)"
+    }
+  ],
+  "credentials": [
+    "GPTCA – ATP Certified Coach",
+    "AITA – ITF Level 1 Certified",
+    "AATC Certified",
+    "Represented India · World Team Championship (35+), Antalya, Turkey",
+    "Former national-level player",
+    "Ranked player, India Tennis League (ITL)",
+    "Coached and travelled with top-ranked players",
+    "Winner of multiple corporate tournaments in Hyderabad"
+  ],
+  "programs": [
+    {
+      "title": "1-on-1 coaching",
+      "text": "Personal sessions built around your level and goals: technique, footwork, fitness and match play."
+    },
+    {
+      "title": "Tournament mentoring",
+      "text": "Match strategy, mental game and preparation for players who compete, or want to."
+    },
+    {
+      "title": "Corporate sessions",
+      "text": "Coaching, mentoring and consultation for corporate teams and groups."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/coach-backhand.webp",
+      "alt": "Visakh preparing a two-handed backhand"
+    },
+    {
+      "image": "/img/coach-contact.webp",
+      "alt": "Visakh striking a backhand on court"
+    },
+    {
+      "image": "/img/coach-high.webp",
+      "alt": "Visakh finishing a backhand follow-through"
+    },
+    {
+      "image": "/img/coach-session.webp",
+      "alt": "Visakh hitting a forehand during a filmed session"
+    }
+  ],
+  "whatsapp": "919908642864",
+  "whatsappMessage": "Hi Visakh, I found you on itetennis.com and I'm interested in tennis coaching.",
+  "phone": "+91 99086 42864",
+  "note": "Batches, timings and fees on request.",
+  "instagram": "visakh.vs27",
+  "email": "inbox.visakh@gmail.com"
+}

@@ -4,6 +4,7 @@ import teams from './content/teams.json';
 import honours from './content/honours.json';
 import gallery from './content/gallery.json';
 import season1 from './content/season1.json';
+import coaching from './content/coaching.json';
 import sponsors from './content/sponsors.json';
 import contact from './content/contact.json';
 import players from './content/players.json';
@@ -205,6 +206,36 @@ const lb = $('#lightbox'); const lbImg = $('img', lb); let lbI = 0; let lbList =
 const showLb = (i) => { lbI = (i + lbList.length) % lbList.length; const g = lbList[lbI]; lbImg.src = g.image; lbImg.alt = g.alt; };
 const openLb = (list, i) => { lbList = list; showLb(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lightbox__close').focus(); };
 rail.addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (!b || moved) return; openLb(gallery.items, +b.dataset.i); });
+
+/* ---------------- coaching ---------------- */
+if ($('#coaching')) {
+  const c = coaching;
+  if (c.eyebrow) $('#coachEyebrow').textContent = c.eyebrow;
+  if (c.title) {
+    const w = c.title.trim().split(/\s+/); const tail = w.length > 3 ? w.splice(-3).join(' ') : w.splice(-1).join(' ');
+    $('#coachTitle').innerHTML = `${esc(w.join(' '))} <em>${esc(tail).replace(/ (?=\S+$)/, '&nbsp;').replace(/ V /, '&nbsp;V ')}</em>`;
+  }
+  $('#coachIntro').textContent = c.intro || '';
+  if (c.portrait) { $('#coachPortrait').src = c.portrait; $('#coachPortrait').alt = c.portraitAlt || 'Visakh V S'; }
+  if (c.badge) $('#coachBadge').textContent = c.badge; else $('#coachBadge').remove();
+  $('#coachStats').innerHTML = (c.stats || []).map((s) => `<div class="cstat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
+  $('#coachCreds').innerHTML = (c.credentials || []).map((t) => `<li>${esc(t)}</li>`).join('');
+  $('#coachPrograms').innerHTML = (c.programs || []).map((p, i) => `<article class="cprog reveal" style="--d:${i * 0.08}s"><span class="cprog__n">0${i + 1}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></article>`).join('');
+  const cph = c.photos || [];
+  $('#coachPhotos').innerHTML = cph.map((g, i) => `<button class="cshot reveal" style="--d:${i * 0.06}s" data-i="${i}" aria-label="Open photo: ${esc(g.alt)}"><img src="${esc(g.image)}" alt="${esc(g.alt)}" loading="lazy" /></button>`).join('');
+  $('#coachPhotos').addEventListener('click', (e) => { const b = e.target.closest('.cshot'); if (!b) return; openLb(cph, +b.dataset.i); });
+  const num = String(c.whatsapp || '').replace(/\D/g, '');
+  if (num) $('#coachWa').href = `https://wa.me/${num}?text=${encodeURIComponent(c.whatsappMessage || '')}`; else $('#coachWa').remove();
+  if (c.phone) { $('#coachCall').href = `tel:${c.phone.replace(/\s/g, '')}`; $('#coachCall').textContent = `Call ${c.phone}`; } else $('#coachCall').remove();
+  $('#coachNote').textContent = c.note || '';
+  const ic = (d) => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const links = [];
+  if (num) links.push(`<a class="clink" href="https://wa.me/${num}?text=${encodeURIComponent(c.whatsappMessage || '')}" target="_blank" rel="noopener">${ic('<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c.3 1.6 1.9 3.6 4 4.5l1.3-1.2 2 1c-.3 1.2-1.4 1.8-2.6 1.6C10.7 15 8.6 12.7 8 10.3 7.8 9 8.4 8 9.5 7.7l1 2z"/>')}<span>WhatsApp</span></a>`);
+  const ig = String(c.instagram || '').replace(/^@/, '').trim();
+  if (ig) links.push(`<a class="clink" href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">${ic('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>')}<span>@${esc(ig)}</span></a>`);
+  if (c.email) links.push(`<a class="clink" href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Tennis coaching enquiry')}">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<span>${esc(c.email)}</span></a>`);
+  $('#coachLinks').innerHTML = links.join('');
+}
 
 /* ---------------- season 1 throwback ---------------- */
 const s1Grid = $('#s1Grid');
