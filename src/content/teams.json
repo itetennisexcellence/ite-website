@@ -49,12 +49,12 @@
       "photo": "/cap-alcaraz.webp"
     },
     {
-      "name": "Sinner",
-      "legend": "Jannik Sinner",
+      "name": "Steffi",
+      "legend": "Steffi Graf",
       "main": "#7D1A2C",
       "light": "#B8475A",
-      "captain": "",
-      "photo": ""
+      "captain": "Hitha Dharma",
+      "photo": "/cap-steffi.webp"
     },
     {
       "name": "Zverev",
