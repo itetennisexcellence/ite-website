@@ -218,6 +218,6 @@ collections:
         format: json
         fields:
           - { label: "Section title", name: title, widget: string }
-          - { label: "Total spots (e.g. 80)", name: capacity, widget: number }
+          - { label: "Total spots (e.g. 64)", name: capacity, widget: number }
           - { label: "Published Google Sheet CSV link (names only)", name: sheetCsvUrl, widget: string, required: false }
           - { label: "Show player names (off = show only the count)", name: showNames, widget: boolean, default: true }
