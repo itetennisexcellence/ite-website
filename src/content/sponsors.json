@@ -1,8 +1,28 @@
 {
   "items": [
-    { "role": "Official Sponsor", "name": "Dunlop", "image": "/img/sp-dunlop.webp", "url": "" },
-    { "role": "Associate Sponsor", "name": "Economy Surgicals", "image": "/img/sp-economy-surgicals.webp", "url": "" },
-    { "role": "Hydration", "name": "Gatorade", "image": "/img/sp-gatorade.webp", "url": "" },
-    { "role": "Equipment", "name": "Wilson", "image": "/img/sp-wilson.webp", "url": "" }
+    {
+      "role": "Title Sponsor",
+      "name": "Arnika Projects",
+      "image": "/arnika_projects_logo-black-.svg",
+      "url": ""
+    },
+    {
+      "role": "Associate Sponsor",
+      "name": "TennisOutlet.in",
+      "image": "/whatsapp-image-2026-12-23-at-5.16.51-pm.jpeg",
+      "url": ""
+    },
+    {
+      "role": "Hydration",
+      "name": "Gatorade",
+      "image": "/img/sp-gatorade.webp",
+      "url": ""
+    },
+    {
+      "role": "Equipment Partner",
+      "name": "Prince",
+      "image": "/whatsapp-image-2026-12-23-at-5.16.51-pm1.jpeg",
+      "url": ""
+    }
   ]
 }
